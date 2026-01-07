@@ -1,0 +1,15 @@
+customHeaders:
+  - pattern: '/.well-known/*'
+    headers:
+      - key: Content-Type
+        value: application/json
+  - pattern: '**/*'
+    headers:
+      - key: X-Frame-Options
+        value: SAMEORIGIN
+      - key: X-Content-Type-Options
+        value: nosniff
+
+
+
+

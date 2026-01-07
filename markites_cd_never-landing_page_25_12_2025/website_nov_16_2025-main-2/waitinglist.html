@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting List - Markites</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class = "waitinglist-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <img src="assets/logo.png" alt="Markites" class="logo-image">
+        </div>
+    
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span class="hamburger-inner"></span>
+        </button>
+    
+        <div class="nav-menu">
+          <a href="index.html" class="nav-link">For You</a>
+          <a href="business.html" class="nav-link">For Business</a>
+          <a href="waitinglist.html" class="nav-link">Waiting List</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="get-in-touch.html" class="nav-link">Get In Touch</a>
+          <a href="contact.html" class="nav-link">Contact us</a>
+          <a href="register-business.html" class="nav-link nav-link-business">Business Login</a>
+          <a href="register-business.html" class="nav-link nav-link-business">Register Business</a>
+        </div>
+    
+        <div class="nav-actions">
+          <!-- side register button -->
+           <a href="register-business.html" class="action-link register-business">Business Login</a>
+          <a href="register-business.html" class="action-link register-business">Register Business</a>
+        </div>
+      </div>
+    </nav>
+   
+    <!-- Main Content -->
+    <main>
+        <section class="waitinglist-section">
+            <div class="container">
+                <div class="waitinglist-content">
+                    <h1 class="page-title">Get the first access</h1>
+                    <p class="page-subtitle">Be the first to experience our revolutionary digital communication platform
+                    </p>
+
+                    <div class="waitinglist-form">
+                        <form id="waitinglistForm" onsubmit="return false;">
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                                </div>
+                            </div>
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="kiteid">KiteID - Reserve Digital ID</label>
+                                    <input type="text" id="kiteid" name="kiteid" placeholder="Choose your unique digital ID"
+                                        required pattern="[a-zA-Z0-9_-]+" minlength="3" maxlength="50">
+                                    <small class="form-help">This will be your unique identifier on the platform (3-50
+                                        characters, letters, numbers, hyphens, and underscores only)</small>
+                                </div>
+                            </div>
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="Enter your email address"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number"
+                                        required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-large" id="submitBtn"
+                                onclick="submitForm()">
+                                <i class="fas fa-rocket"></i>
+                                <span class="btn-text">Reserve My Spot</span>
+                                <span class="btn-loading" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Processing...
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="waitinglist-benefits">
+                        <h3>Why Join Our Waiting List?</h3>
+                        <div class="benefits-grid">
+                            <div class="benefit-item">
+                                <i class="fas fa-rocket"></i>
+                                <h4>Early Access</h4>
+                                <p>Get exclusive early access to our products</p>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-gift"></i>
+                                <h4>Special Offers</h4>
+                                <p>Receive special pricing and exclusive deals</p>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-bell"></i>
+                                <h4>Updates</h4>
+                                <p>Stay informed about our latest developments</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Supabase CDN -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Direct form submission handler -->
+    <script>
+        async function submitForm() {
+            console.log('submitForm called');
+
+            // Get form data
+            const form = document.getElementById('waitinglistForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            console.log('Form data:', data);
+
+            // Validate required fields
+            if (!data.name || !data.email || !data.phone || !data.kiteid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Show loading state
+            const submitButton = document.getElementById('submitBtn');
+            const btnText = submitButton.querySelector('.btn-text');
+            const btnLoading = submitButton.querySelector('.btn-loading');
+
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline';
+            submitButton.disabled = true;
+
+            try {
+                // Check if Supabase client is available
+                if (typeof window.supabaseClient === 'undefined') {
+                    throw new Error('Database connection not available. Please try again later.');
+                }
+
+                // Prepare data for Supabase
+                const waitingListData = {
+                    name: data.name.trim(),
+                    email: data.email.trim().toLowerCase(),
+                    phone: data.phone.trim(),
+                    kiteid: data.kiteid.trim(),
+                    created_at: new Date().toISOString(),
+                    status: 'pending'
+                };
+
+                console.log('Submitting to Supabase:', waitingListData);
+
+                // Insert data into Supabase
+                const { data: result, error } = await window.supabaseClient
+                    .from('waiting_list')
+                    .insert([waitingListData])
+                    .select();
+
+                if (error) {
+                    console.error('Supabase error:', error);
+                    throw error;
+                }
+
+                console.log('Success!', result);
+                alert('Thank you for joining our waiting list! We\'ll be in touch soon.');
+
+                // Reset form
+                form.reset();
+
+            } catch (error) {
+                console.error('Form submission error:', error);
+                alert('Error: ' + error.message);
+            } finally {
+                // Reset button state
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+                submitButton.disabled = false;
+            }
+        }
+
+        // Test Supabase connection on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Page loaded, testing Supabase connection...');
+            if (typeof window.supabaseClient !== 'undefined') {
+                console.log('Supabase client loaded successfully');
+            } else {
+                console.error('Supabase client not loaded');
+            }
+        });
+    </script>
+    <footer class="site-footer">
+    <div class="container">
+        <p>© <strong>Markites</strong> — Terms &amp; Conditions: By using this site you agree to Markites' terms and conditions. For full terms visit /terms.html (or link to your hosted terms).</p>
+    </div>
+</footer>
+</body>
+
+</html>

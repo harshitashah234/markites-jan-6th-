@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Navigation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .test-container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .result {
+            padding: 10px;
+            margin: 10px 0;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Navigation Test</h1>
+
+    <div class="test-container">
+        <h3>Test Business Navigation</h3>
+        <button onclick="testBusinessNav()">Test Business Link</button>
+        <button onclick="testHomeNav()">Test Home Link</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function addResult(message) {
+            const div = document.createElement('div');
+            div.className = 'result';
+            div.textContent = message;
+            document.getElementById('results').appendChild(div);
+        }
+
+        function testBusinessNav() {
+            addResult('Testing business navigation...');
+
+            // Simulate clicking the business link
+            const businessLink = document.createElement('a');
+            businessLink.href = '#business';
+            businessLink.className = 'nav-link';
+
+            // Check if the business section exists
+            const businessSection = document.getElementById('business');
+            if (businessSection) {
+                addResult('✅ Business section found');
+                businessSection.scrollIntoView({ behavior: 'smooth' });
+                addResult('✅ Scrolled to business section');
+            } else {
+                addResult('❌ Business section not found');
+            }
+        }
+
+        function testHomeNav() {
+            addResult('Testing home navigation...');
+            const homeSection = document.getElementById('home');
+            if (homeSection) {
+                addResult('✅ Home section found');
+                homeSection.scrollIntoView({ behavior: 'smooth' });
+                addResult('✅ Scrolled to home section');
+            } else {
+                addResult('❌ Home section not found');
+            }
+        }
+    </script>
+</body>
+
+</html>

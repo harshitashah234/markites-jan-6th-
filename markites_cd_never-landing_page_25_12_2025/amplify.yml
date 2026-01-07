@@ -1,0 +1,25 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Building static site..."
+  artifacts:
+    baseDirectory: /
+    files:
+      - index.html
+      - about.html
+      - blog.html
+      - business.html
+      - business-profile.html
+      - contact.html
+      - get-in-touch.html
+      - register-business.html
+      - waitinglist.html
+      - styles.css
+      - script.js
+      - supabase-config.js
+      - assets/**/*
+      - .well-known/**/*
+  cache:
+    paths: []

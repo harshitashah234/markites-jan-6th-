@@ -1,0 +1,69 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get In Touch - Markites</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="get-in-touch-page"> <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"> <img src="assets/logo.png" alt="Markites" class="logo-image"> </div> <button
+                class="hamburger" aria-label="Toggle menu" aria-expanded="false"> <span class="hamburger-inner"></span>
+            </button>
+            <div class="nav-menu"> <a href="index.html" class="nav-link">For You</a> <a href="business.html"
+                    class="nav-link">For Business</a> <a href="waitinglist.html" class="nav-link">Waiting List</a> <a
+                    href="about.html" class="nav-link">About Us</a> <a href="get-in-touch.html" class="nav-link">Get In
+                    Touch</a> <a href="contact.html" class="nav-link">Contact us</a>
+                    <a href="register-business.html" class="nav-link nav-link-business">Business Login</a>
+                    <a href="register-business.html" class="nav-link nav-link-business">Register Business</a>
+                </div>
+            <div class="nav-actions"> <!-- side register button --> <a href="register-business.html"
+                    class="action-link register-business">Business Login</a> <a href="register-business.html"
+                    class="action-link register-business">Register Business</a> </div>
+        </div>
+    </nav> <!-- Main Content -->
+    <main>
+        <section class="contact-section">
+            <h1 class="page-title">Get in touch</h1>
+            <p class="page-subtitle">We'd love to hear from you — send us a message and we'll get back shortly.</p>
+            <div class="container">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group"> <input type="text" id="firstName" name="firstName"
+                                    placeholder="First Name" required> </div>
+                            <div class="form-group"> <input type="text" id="lastName" name="lastName"
+                                    placeholder="Last Name" required> </div>
+                        </div>
+                        <div class="form-group"> <input type="email" id="email" name="email" placeholder="Email Address"
+                                required> </div>
+                        <div class="form-group"> <input type="text" id="subject" name="subject" placeholder="Subject"
+                                required> </div>
+                        <div class="form-group"> <select id="inquiry" name="inquiry" required>
+                                <option value="">Select Inquiry Type</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="business">Business Partnership</option>
+                                <option value="media">Media Inquiry</option>
+                            </select> </div>
+                        <div class="form-group"> <textarea id="message" name="message" placeholder="Your Message"
+                                rows="5" required></textarea> </div> <button type="submit"
+                            class="btn btn-primary btn-large">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <strong>Markites</strong> — Terms &amp; Conditions: By using this site you agree to Markites' terms and
+                conditions. For full terms visit /terms.html (or link to your hosted terms).</p>
+        </div>
+    </footer>
+</body>

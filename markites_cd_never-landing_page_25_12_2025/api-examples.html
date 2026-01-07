@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Examples - Markites</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 32px; margin-bottom: 12px; }
+    .subtitle { color: #888; margin-bottom: 40px; font-size: 18px; }
+    .section { background: #111; border-radius: 16px; padding: 32px; margin-bottom: 24px; border: 1px solid #222; }
+    h2 { color: #4CAF50; font-size: 20px; margin-bottom: 16px; }
+    code { background: #1a1a1a; padding: 3px 8px; border-radius: 6px; font-family: 'Monaco', 'Consolas', monospace; font-size: 14px; }
+    pre { background: #0d0d0d; padding: 20px; border-radius: 12px; overflow-x: auto; margin: 16px 0; border: 1px solid #222; }
+    pre code { background: none; padding: 0; }
+    .endpoint { color: #81c784; }
+    .method { display: inline-block; background: #4CAF50; color: #000; padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 12px; margin-right: 12px; }
+    .input-group { margin: 16px 0; }
+    label { display: block; color: #888; margin-bottom: 8px; font-size: 14px; }
+    input { width: 100%; padding: 12px 16px; background: #1a1a1a; border: 1px solid #333; border-radius: 10px; color: #fff; font-size: 16px; }
+    input:focus { outline: none; border-color: #4CAF50; }
+    button {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #4CAF50, #2E7D32);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: transform 0.12s;
+    }
+    button:hover { transform: translateY(-2px); }
+    .result { background: #0a0a0a; border: 1px solid #222; border-radius: 12px; padding: 20px; margin-top: 20px; white-space: pre-wrap; font-family: 'Monaco', monospace; font-size: 13px; max-height: 400px; overflow-y: auto; }
+    .loading { color: #888; }
+    .error { color: #ef5350; }
+    .success { color: #81c784; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔌 Markites API</h1>
+    <p class="subtitle">Extract business profile data from AWS (via Vercel proxy endpoints)</p>
+
+    <!-- Get Single Business -->
+    <div class="section">
+      <h2><span class="method">GET</span> Extract Single Business Profile</h2>
+      <p class="endpoint"><code>/api/business/{kiteId}</code></p>
+      <p style="color: #888; margin-top: 12px;">Get a business profile by its kiteId (case-insensitive)</p>
+      
+      <div class="input-group">
+        <label for="kiteId">Enter Kite ID:</label>
+        <input type="text" id="kiteId" placeholder="e.g., MindScript" />
+      </div>
+      <button onclick="fetchSingleBusiness()">Extract Business</button>
+      <div id="singleResult" class="result" style="display: none;"></div>
+    </div>
+
+    <!-- List All Businesses -->
+    <div class="section">
+      <h2><span class="method">GET</span> List All Businesses</h2>
+      <p class="endpoint"><code>/api/businesses</code></p>
+      <p style="color: #888; margin-top: 12px;">List all registered businesses with optional filters</p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="input-group">
+          <label for="category">Category (optional):</label>
+          <input type="text" id="category" placeholder="e.g., tech, food" />
+        </div>
+        <div class="input-group">
+          <label for="country">Country (optional):</label>
+          <input type="text" id="country" placeholder="e.g., USA, India" />
+        </div>
+      </div>
+      <button onclick="fetchAllBusinesses()">List Businesses</button>
+      <div id="listResult" class="result" style="display: none;"></div>
+    </div>
+
+    <!-- Code Examples -->
+    <div class="section">
+      <h2>📝 Code Examples</h2>
+      
+      <h3 style="color: #fff; margin: 24px 0 12px; font-size: 16px;">JavaScript (Fetch API)</h3>
+      <pre><code><span style="color: #888">// Extract a single business profile</span>
+<span style="color: #81c784">async function</span> getBusinessProfile(kiteId) {
+  <span style="color: #81c784">const</span> response = <span style="color: #81c784">await</span> fetch(<span style="color: #ce9178">`/api/business/${kiteId}`</span>);
+  <span style="color: #81c784">const</span> data = <span style="color: #81c784">await</span> response.json();
+  
+  <span style="color: #81c784">if</span> (data.success) {
+    console.log(data.data);  <span style="color: #888">// { kiteId, name, description, logo, ... }</span>
+  }
+  <span style="color: #81c784">return</span> data;
+}</code></pre>
+
+      <h3 style="color: #fff; margin: 24px 0 12px; font-size: 16px;">Swift (iOS)</h3>
+      <pre><code><span style="color: #81c784">func</span> fetchBusinessProfile(kiteId: String) <span style="color: #81c784">async throws</span> -> Business {
+    <span style="color: #81c784">let</span> url = URL(string: <span style="color: #ce9178">"https://markites.com/api/business/\(kiteId)"</span>)!
+    <span style="color: #81c784">let</span> (data, _) = <span style="color: #81c784">try await</span> URLSession.shared.data(from: url)
+    <span style="color: #81c784">let</span> response = <span style="color: #81c784">try</span> JSONDecoder().decode(APIResponse.self, from: data)
+    <span style="color: #81c784">return</span> response.data
+}</code></pre>
+
+      <h3 style="color: #fff; margin: 24px 0 12px; font-size: 16px;">cURL</h3>
+      <pre><code><span style="color: #888"># Extract single business</span>
+curl https://markites.com/api/business/MindScript
+
+<span style="color: #888"># List all businesses</span>
+curl https://markites.com/api/businesses
+
+<span style="color: #888"># Filter by category</span>
+curl "https://markites.com/api/businesses?category=tech&country=USA"</code></pre>
+    </div>
+
+    <!-- Response Format -->
+    <div class="section">
+      <h2>📦 Response Format</h2>
+      <pre><code>{
+  <span style="color: #ce9178">"success"</span>: <span style="color: #81c784">true</span>,
+  <span style="color: #ce9178">"data"</span>: {
+    <span style="color: #ce9178">"id"</span>: <span style="color: #ce9178">"uuid-here"</span>,
+    <span style="color: #ce9178">"kiteId"</span>: <span style="color: #ce9178">"MindScript"</span>,
+    <span style="color: #ce9178">"name"</span>: <span style="color: #ce9178">"MindScript Technologies"</span>,
+    <span style="color: #ce9178">"description"</span>: <span style="color: #ce9178">"AI-powered solutions"</span>,
+    <span style="color: #ce9178">"logo"</span>: <span style="color: #ce9178">"https://..."</span>,
+    <span style="color: #ce9178">"category"</span>: <span style="color: #ce9178">"Technology"</span>,
+    <span style="color: #ce9178">"country"</span>: <span style="color: #ce9178">"India"</span>,
+    <span style="color: #ce9178">"createdAt"</span>: <span style="color: #ce9178">"2025-01-15T10:30:00Z"</span>
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <script>
+    async function fetchSingleBusiness() {
+      const kiteId = document.getElementById('kiteId').value.trim();
+      const resultDiv = document.getElementById('singleResult');
+      
+      if (!kiteId) {
+        resultDiv.style.display = 'block';
+        resultDiv.className = 'result error';
+        resultDiv.textContent = 'Please enter a Kite ID';
+        return;
+      }
+
+      resultDiv.style.display = 'block';
+      resultDiv.className = 'result loading';
+      resultDiv.textContent = 'Loading...';
+
+      try {
+        const response = await fetch(`/api/business/${encodeURIComponent(kiteId)}`);
+        const data = await response.json();
+        
+        resultDiv.className = data.success ? 'result success' : 'result error';
+        resultDiv.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultDiv.className = 'result error';
+        resultDiv.textContent = 'Error: ' + error.message;
+      }
+    }
+
+    async function fetchAllBusinesses() {
+      const category = document.getElementById('category').value.trim();
+      const country = document.getElementById('country').value.trim();
+      const resultDiv = document.getElementById('listResult');
+
+      resultDiv.style.display = 'block';
+      resultDiv.className = 'result loading';
+      resultDiv.textContent = 'Loading...';
+
+      try {
+        const params = new URLSearchParams();
+        if (category) params.append('category', category);
+        if (country) params.append('country', country);
+        
+        const url = '/api/businesses' + (params.toString() ? '?' + params.toString() : '');
+        const response = await fetch(url);
+        const data = await response.json();
+        
+        resultDiv.className = data.success ? 'result success' : 'result error';
+        resultDiv.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        resultDiv.className = 'result error';
+        resultDiv.textContent = 'Error: ' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
+

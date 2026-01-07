@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "framework": null,
+  "redirects": [
+    { "source": "/businesslogin", "destination": "https://business-admin-24dec-2025.onrender.com/login.html", "permanent": false },
+    { "source": "/businessregister", "destination": "https://business-admin-24dec-2025.onrender.com/register-otp.html", "permanent": false },
+    { "source": "/businessdashboard", "destination": "https://business-admin-24dec-2025.onrender.com/dashboard.html", "permanent": false },
+    { "source": "/businessprofile", "destination": "https://business-admin-24dec-2025.onrender.com/profile.html", "permanent": false },
+    { "source": "/businessinbox", "destination": "https://business-admin-24dec-2025.onrender.com/inbox.html", "permanent": false },
+    { "source": "/businessbilling", "destination": "https://business-admin-24dec-2025.onrender.com/billing.html", "permanent": false },
+    { "source": "/businesssettings", "destination": "https://business-admin-24dec-2025.onrender.com/settings.html", "permanent": false },
+    { "source": "/businessmessage", "destination": "https://business-admin-24dec-2025.onrender.com/create-message.html", "permanent": false },
+    { "source": "/businesscustomers", "destination": "https://business-admin-24dec-2025.onrender.com/customers.html", "permanent": false },
+    { "source": "/businessonboarding", "destination": "https://business-admin-24dec-2025.onrender.com/onboarding-customers.html", "permanent": false },
+    { "source": "/businessforgot", "destination": "https://business-admin-24dec-2025.onrender.com/forgot-password.html", "permanent": false },
+    { "source": "/businessreset", "destination": "https://business-admin-24dec-2025.onrender.com/reset-password.html", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://business-admin-24dec-2025.onrender.com/api/:path*" },
+    {
+      "source": "/business-profile/(.*)",
+      "destination": "/business-profile.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/([^/]+)",
+      "destination": "/$1.html"
+    },
+    {
+      "source": "/([^/]+)/",
+      "destination": "/$1.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    }
+  ]
+}
+

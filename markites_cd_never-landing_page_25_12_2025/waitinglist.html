@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting List - Markites</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class = "waitinglist-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <img src="assets/logo.png" alt="Markites" class="logo-image">
+        </div>
+    
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span class="hamburger-inner"></span>
+        </button>
+    
+        <div class="nav-menu">
+          <a href="/" class="nav-link">For You</a>
+          <a href="/business" class="nav-link">For Business</a>
+          <a href="/waitinglist" class="nav-link">Waiting List</a>
+          <a href="/about" class="nav-link">About Us</a>
+          <a href="/contact" class="nav-link">Contact Us</a>
+          <a href="https://business.markites.com/login.html" class="nav-link nav-link-business">Business Login</a>
+          <a href="https://business.markites.com/register-otp.html" class="nav-link nav-link-business">Register Business</a>
+        </div>
+    
+        <div class="nav-actions">
+          <!-- side register button -->
+           <a href="https://business.markites.com/login.html" class="action-link register-business">Business Login</a>
+          <a href="https://business.markites.com/register-otp.html" class="action-link register-business">Register Business</a>
+        </div>
+      </div>
+    </nav>
+   
+    <!-- Main Content -->
+    <main>
+        <section class="waitinglist-section">
+            <div class="container">
+                <div class="waitinglist-content">
+                    <h1 class="page-title">Get the first access</h1>
+                    <p class="page-subtitle">You will be the first ones to get access to our iOS app
+                    </p>
+
+                    <div class="waitinglist-form">
+                        <form id="waitinglistForm" onsubmit="return false;">
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="name">Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                                </div>
+                            </div>
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="kiteid">KiteID - Reserve Digital ID</label>
+                                    <div class="kiteid-input-wrapper">
+                                        <input type="text" id="kiteid" name="kiteid" placeholder="Choose your unique digital ID"
+                                            required pattern="[a-zA-Z0-9_-]+" minlength="3" maxlength="50" autocomplete="off">
+                                        <span class="kiteid-status" id="kiteidStatus"></span>
+                                    </div>
+                                    <small class="form-help" id="kiteidHelp">This will be your unique identifier on the platform (3-50
+                                        characters, letters, numbers, hyphens, and underscores only)</small>
+                                </div>
+                            </div>
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" placeholder="Enter your email address"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="form-row-container">
+                                <div class="form-group">
+                                    <label for="country">Country</label>
+                                    <div class="country-select-wrapper">
+                                        <input type="text" id="country" name="country" placeholder="Type to search country..."
+                                            required autocomplete="off">
+                                        <div class="country-dropdown" id="countryDropdown"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-large" id="submitBtn"
+                                onclick="submitForm()">
+                                <i class="fas fa-rocket"></i>
+                                <span class="btn-text">Reserve My Spot</span>
+                                <span class="btn-loading" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Processing...
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="waitinglist-benefits">
+                        <h3>Why Join Our Waiting List?</h3>
+                        <div class="benefits-grid">
+                            <div class="benefit-item">
+                                <i class="fas fa-rocket"></i>
+                                <h4>Early Access</h4>
+                                <p>Get exclusive early access to our products</p>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-gift"></i>
+                                <h4>Special Offers</h4>
+                                <p>Receive special pricing and exclusive deals</p>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-bell"></i>
+                                <h4>Updates</h4>
+                                <p>Stay informed about our latest developments</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Supabase CDN -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Direct form submission handler -->
+    <script>
+        async function submitForm() {
+            console.log('submitForm called');
+
+            // Get form data
+            const form = document.getElementById('waitinglistForm');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            console.log('Form data:', data);
+
+            // Validate required fields
+            if (!data.name || !data.email || !data.country || !data.kiteid) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Show loading state
+            const submitButton = document.getElementById('submitBtn');
+            const btnText = submitButton.querySelector('.btn-text');
+            const btnLoading = submitButton.querySelector('.btn-loading');
+
+            btnText.style.display = 'none';
+            btnLoading.style.display = 'inline';
+            submitButton.disabled = true;
+
+            try {
+                // Check if Supabase client is available
+                if (typeof window.supabaseClient === 'undefined') {
+                    throw new Error('Database connection not available. Please try again later.');
+                }
+
+                // Prepare data for Supabase
+                // Convert KiteID to lowercase for case-insensitive uniqueness
+                const waitingListData = {
+                    name: data.name.trim(),
+                    email: data.email.trim().toLowerCase(),
+                    country: data.country.trim(),
+                    kiteid: data.kiteid.trim().toLowerCase(),  // Store in lowercase
+                    created_at: new Date().toISOString(),
+                    status: 'pending'
+                };
+
+                console.log('Submitting to Supabase:', waitingListData);
+
+                // Insert data into Supabase
+                const { data: result, error } = await window.supabaseClient
+                    .from('waiting_list')
+                    .insert([waitingListData])
+                    .select();
+
+                if (error) {
+                    console.error('Supabase error:', error);
+                    
+                    // Handle specific error cases with better messages
+                    if (error.code === '23505') {
+                        // Unique constraint violation - check which field is duplicate
+                        const errorMessage = error.message || '';
+                        if (errorMessage.toLowerCase().includes('kiteid') || error.details?.includes('kiteid')) {
+                            throw new Error('This KiteID is already taken. Please choose a different one.');
+                        } else if (errorMessage.toLowerCase().includes('email') || error.details?.includes('email')) {
+                            throw new Error('This email is already registered. Please use a different email address.');
+                        } else {
+                            throw new Error('This email or KiteID is already registered. Please use different details.');
+                        }
+                    } else if (error.code === '23503') {
+                        throw new Error('Invalid data format. Please check your information.');
+                    } else {
+                        throw new Error('Failed to save your information. Please try again.');
+                    }
+                }
+
+                console.log('Success!', result);
+                alert('Thank you for joining our waiting list! We\'ll be in touch soon.');
+
+                // Reset form
+                form.reset();
+
+            } catch (error) {
+                console.error('Form submission error:', error);
+                alert('Error: ' + error.message);
+            } finally {
+                // Reset button state
+                btnText.style.display = 'inline';
+                btnLoading.style.display = 'none';
+                submitButton.disabled = false;
+            }
+        }
+
+        // Check KiteID availability
+        let kiteidCheckTimeout;
+        async function checkKiteIDAvailability(kiteid) {
+            const statusElement = document.getElementById('kiteidStatus');
+            const helpElement = document.getElementById('kiteidHelp');
+            const inputElement = document.getElementById('kiteid');
+            
+            if (!statusElement || !inputElement) return;
+            
+            // Clear previous timeout
+            clearTimeout(kiteidCheckTimeout);
+            
+            // Trim and validate format
+            const trimmedKiteid = kiteid.trim();
+            
+            // Reset status
+            statusElement.className = 'kiteid-status';
+            statusElement.innerHTML = '';
+            inputElement.classList.remove('kiteid-available', 'kiteid-taken', 'kiteid-checking');
+            
+            // Validate format first
+            const kiteidRegex = /^[a-zA-Z0-9_-]+$/;
+            if (trimmedKiteid.length < 3) {
+                statusElement.className = 'kiteid-status';
+                helpElement.textContent = 'KiteID must be at least 3 characters';
+                return;
+            }
+            if (trimmedKiteid.length > 50) {
+                statusElement.className = 'kiteid-status';
+                helpElement.textContent = 'KiteID must be 50 characters or less';
+                return;
+            }
+            if (!kiteidRegex.test(trimmedKiteid)) {
+                statusElement.className = 'kiteid-status';
+                helpElement.textContent = 'KiteID can only contain letters, numbers, hyphens, and underscores';
+                return;
+            }
+            
+            // Show checking state
+            inputElement.classList.add('kiteid-checking');
+            statusElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            
+            // Debounce the check
+            kiteidCheckTimeout = setTimeout(async () => {
+                try {
+                    if (typeof window.supabaseClient === 'undefined') {
+                        return;
+                    }
+                    
+                    // Check if KiteID exists (case-insensitive)
+                    // Convert to lowercase for comparison
+                    const lowerKiteid = trimmedKiteid.toLowerCase();
+                    
+                    // Fetch all KiteIDs to check case-insensitively
+                    // This ensures we catch existing records regardless of their case
+                    const { data, error } = await window.supabaseClient
+                        .from('waiting_list')
+                        .select('kiteid');
+                    
+                    if (error) {
+                        console.error('Error checking KiteID:', error);
+                        statusElement.className = 'kiteid-status';
+                        statusElement.innerHTML = '';
+                        inputElement.classList.remove('kiteid-checking');
+                        return;
+                    }
+                    
+                    // Check if any existing KiteID matches case-insensitively
+                    const isTaken = data && data.some(record => 
+                        record.kiteid && record.kiteid.toLowerCase() === lowerKiteid
+                    );
+                    
+                    // Update UI based on availability
+                    if (isTaken) {
+                        // KiteID is taken
+                        statusElement.className = 'kiteid-status kiteid-taken';
+                        statusElement.innerHTML = '<i class="fas fa-times-circle"></i>';
+                        inputElement.classList.remove('kiteid-checking');
+                        inputElement.classList.add('kiteid-taken');
+                        helpElement.textContent = 'This KiteID is already taken. Please choose a different one.';
+                    } else {
+                        // KiteID is available
+                        statusElement.className = 'kiteid-status kiteid-available';
+                        statusElement.innerHTML = '<i class="fas fa-check-circle"></i>';
+                        inputElement.classList.remove('kiteid-checking');
+                        inputElement.classList.add('kiteid-available');
+                        helpElement.textContent = 'This KiteID is available!';
+                    }
+                } catch (error) {
+                    console.error('Unexpected error checking KiteID:', error);
+                    statusElement.className = 'kiteid-status';
+                    statusElement.innerHTML = '';
+                    inputElement.classList.remove('kiteid-checking');
+                }
+            }, 500); // Wait 500ms after user stops typing
+        }
+        
+        // Country list for autocomplete
+        const countries = [
+            'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda', 'Argentina', 'Armenia', 'Australia', 'Austria',
+            'Azerbaijan', 'Bahamas', 'Bahrain', 'Bangladesh', 'Barbados', 'Belarus', 'Belgium', 'Belize', 'Benin', 'Bhutan',
+            'Bolivia', 'Bosnia and Herzegovina', 'Botswana', 'Brazil', 'Brunei', 'Bulgaria', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cambodia',
+            'Cameroon', 'Canada', 'Central African Republic', 'Chad', 'Chile', 'China', 'Colombia', 'Comoros', 'Congo', 'Costa Rica',
+            'Croatia', 'Cuba', 'Cyprus', 'Czech Republic', 'Denmark', 'Djibouti', 'Dominica', 'Dominican Republic', 'Ecuador', 'Egypt',
+            'El Salvador', 'Equatorial Guinea', 'Eritrea', 'Estonia', 'Eswatini', 'Ethiopia', 'Fiji', 'Finland', 'France', 'Gabon',
+            'Gambia', 'Georgia', 'Germany', 'Ghana', 'Greece', 'Grenada', 'Guatemala', 'Guinea', 'Guinea-Bissau', 'Guyana',
+            'Haiti', 'Honduras', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Iran', 'Iraq', 'Ireland', 'Israel',
+            'Italy', 'Jamaica', 'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kiribati', 'Kosovo', 'Kuwait', 'Kyrgyzstan',
+            'Laos', 'Latvia', 'Lebanon', 'Lesotho', 'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Madagascar',
+            'Malawi', 'Malaysia', 'Maldives', 'Mali', 'Malta', 'Marshall Islands', 'Mauritania', 'Mauritius', 'Mexico', 'Micronesia',
+            'Moldova', 'Monaco', 'Mongolia', 'Montenegro', 'Morocco', 'Mozambique', 'Myanmar', 'Namibia', 'Nauru', 'Nepal',
+            'Netherlands', 'New Zealand', 'Nicaragua', 'Niger', 'Nigeria', 'North Korea', 'North Macedonia', 'Norway', 'Oman', 'Pakistan',
+            'Palau', 'Palestine', 'Panama', 'Papua New Guinea', 'Paraguay', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar',
+            'Romania', 'Russia', 'Rwanda', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Vincent and the Grenadines', 'Samoa', 'San Marino', 'Sao Tome and Principe', 'Saudi Arabia',
+            'Senegal', 'Serbia', 'Seychelles', 'Sierra Leone', 'Singapore', 'Slovakia', 'Slovenia', 'Solomon Islands', 'Somalia', 'South Africa',
+            'South Korea', 'South Sudan', 'Spain', 'Sri Lanka', 'Sudan', 'Suriname', 'Sweden', 'Switzerland', 'Syria', 'Taiwan',
+            'Tajikistan', 'Tanzania', 'Thailand', 'Timor-Leste', 'Togo', 'Tonga', 'Trinidad and Tobago', 'Tunisia', 'Turkey', 'Turkmenistan',
+            'Tuvalu', 'Uganda', 'Ukraine', 'United Arab Emirates', 'United Kingdom', 'United States', 'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City',
+            'Venezuela', 'Vietnam', 'Yemen', 'Zambia', 'Zimbabwe'
+        ];
+
+        // Country autocomplete functionality
+        function initCountryAutocomplete() {
+            const countryInput = document.getElementById('country');
+            const countryDropdown = document.getElementById('countryDropdown');
+            
+            if (!countryInput || !countryDropdown) return;
+
+            let filteredCountries = [];
+            let selectedIndex = -1;
+
+            function filterCountries(query) {
+                if (!query.trim()) {
+                    return countries.slice(0, 10); // Show first 10 countries when empty
+                }
+                const lowerQuery = query.toLowerCase();
+                return countries.filter(country => 
+                    country.toLowerCase().startsWith(lowerQuery) || 
+                    country.toLowerCase().includes(lowerQuery)
+                ).slice(0, 10); // Limit to 10 results
+            }
+
+            function displayDropdown() {
+                const query = countryInput.value.trim();
+                filteredCountries = filterCountries(query);
+                
+                if (filteredCountries.length === 0) {
+                    countryDropdown.style.display = 'none';
+                    return;
+                }
+
+                countryDropdown.innerHTML = '';
+                filteredCountries.forEach((country, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'country-item';
+                    if (index === selectedIndex) {
+                        item.classList.add('selected');
+                    }
+                    item.textContent = country;
+                    item.addEventListener('click', () => {
+                        countryInput.value = country;
+                        countryDropdown.style.display = 'none';
+                        selectedIndex = -1;
+                    });
+                    countryDropdown.appendChild(item);
+                });
+                
+                countryDropdown.style.display = 'block';
+            }
+
+            function hideDropdown() {
+                setTimeout(() => {
+                    countryDropdown.style.display = 'none';
+                }, 200);
+            }
+
+            countryInput.addEventListener('input', displayDropdown);
+            countryInput.addEventListener('focus', displayDropdown);
+            countryInput.addEventListener('blur', hideDropdown);
+
+            // Prevent dropdown from closing when clicking on items
+            countryDropdown.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+            });
+
+            // Keyboard navigation
+            countryInput.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    selectedIndex = Math.min(selectedIndex + 1, filteredCountries.length - 1);
+                    displayDropdown();
+                    const items = countryDropdown.querySelectorAll('.country-item');
+                    if (items[selectedIndex]) {
+                        items[selectedIndex].scrollIntoView({ block: 'nearest' });
+                    }
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    selectedIndex = Math.max(selectedIndex - 1, -1);
+                    displayDropdown();
+                    const items = countryDropdown.querySelectorAll('.country-item');
+                    if (items[selectedIndex]) {
+                        items[selectedIndex].scrollIntoView({ block: 'nearest' });
+                    }
+                } else if (e.key === 'Enter' && selectedIndex >= 0 && filteredCountries[selectedIndex]) {
+                    e.preventDefault();
+                    countryInput.value = filteredCountries[selectedIndex];
+                    countryDropdown.style.display = 'none';
+                    selectedIndex = -1;
+                } else if (e.key === 'Escape') {
+                    countryDropdown.style.display = 'none';
+                    selectedIndex = -1;
+                }
+            });
+        }
+
+        // Test Supabase connection on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Page loaded, testing Supabase connection...');
+            if (typeof window.supabaseClient !== 'undefined') {
+                console.log('Supabase client loaded successfully');
+            } else {
+                console.error('Supabase client not loaded');
+            }
+            
+            // Initialize country autocomplete
+            initCountryAutocomplete();
+            
+            // Add real-time KiteID validation
+            const kiteidInput = document.getElementById('kiteid');
+            if (kiteidInput) {
+                kiteidInput.addEventListener('input', function(e) {
+                    checkKiteIDAvailability(e.target.value);
+                });
+                
+                kiteidInput.addEventListener('blur', function(e) {
+                    if (e.target.value.trim()) {
+                        checkKiteIDAvailability(e.target.value);
+                    }
+                });
+            }
+        });
+    </script>
+    <footer class="site-footer">
+    <div class="container">
+        <p>© <strong>Markites</strong> — Terms &amp; Conditions: By using this site you agree to Markites' terms and conditions. For full terms visit /terms.html (or link to your hosted terms).</p>
+    </div>
+</footer>
+<script>
+posthog.capture('$pageview', {
+    $page_name: 'Waiting List',
+    $pathname: window.location.pathname
+ });
+</script>
+</body>
+
+</html>

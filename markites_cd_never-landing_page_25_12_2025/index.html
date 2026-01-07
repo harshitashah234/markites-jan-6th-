@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markites - Modern Tech Interface</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.png" alt="Markites" class="logo-image">
+            </div>
+
+            <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                <span class="hamburger-inner"></span>
+            </button>
+
+            <div class="nav-menu">
+                <a href="/" class="nav-link">For You</a>
+                <a href="/business" class="nav-link">For Business</a>
+                <a href="/waitinglist" class="nav-link">Waiting List</a>
+                <a href="/about" class="nav-link">About Us</a>
+                <a href="/contact" class="nav-link">Contact Us</a>
+                <a href="https://business.markites.com/login.html" class="nav-link nav-link-business">Business Login</a>
+                <a href="https://business.markites.com/register-otp.html" class="nav-link nav-link-business">Register Business</a>
+            </div>
+
+            <div class="nav-actions">
+                <!-- side register button -->
+                <a href="https://business.markites.com/login.html" class="action-link register-business">Business Login</a>
+                <a href="https://business.markites.com/register-otp.html" class="action-link register-business">Register Business</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <img src="assets/logo.png" alt="Markites" class="hero-logo">
+                    <h1 class="hero-title">Making digital communication simple</h1>
+                </div>
+                <div class="hero-right">
+                    <a href="/waitinglist" class="hero-cta">
+                        <i class="fas fa-list mobile-sign"></i>
+                        <span>Join Waiting List</span>
+                    </a>
+                    <div class="waiting-list-counter" id="waitingListCounter">
+                        <div class="counter-label">
+                            <i class="fas fa-users"></i>
+                            <span>People Joined</span>
+                        </div>
+                        <div class="odometer-container"
+                            style="display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;">
+                            <div class="odometer-digit" data-digit="0">
+                                <div class="digit-flap">0</div>
+                            </div>
+                            <div class="odometer-digit" data-digit="0">
+                                <div class="digit-flap">0</div>
+                            </div>
+                            <div class="odometer-digit" data-digit="0">
+                                <div class="digit-flap">0</div>
+                            </div>
+                            <div class="odometer-digit" data-digit="0">
+                                <div class="digit-flap">0</div>
+                            </div>
+                            <div class="odometer-digit" data-digit="0">
+                                <div class="digit-flap">0</div>
+                            </div>
+                            <div class="odometer-digit odometer-digit-last" data-digit="0">
+                                <div class="digit-flap">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discover Section -->
+        <section class="discover-section"
+            style="padding: 4rem 0; background: #000000; width: 100%; margin: 0; box-sizing: border-box;">
+            <div style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; box-sizing: border-box;">
+                <div class="discover-content"
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                    <!-- Title on Left -->
+                    <div class="discover-text">
+                        <h2 style="font-size: 2.5rem; font-weight: 700; color: #ffffff; line-height: 1.2; margin: 0;">
+                            Discover what matters to you Effortlessly
+                        </h2>
+                    </div>
+                    <!-- Image on Right -->
+                    <div class="discover-image" style="text-align: center;">
+                        <img src="assets/Group 1.png" alt="Discover what matters to you"
+                            style="max-width: 70%; height: auto; border-radius: 12px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Features Section -->
+        <section class="new-features-section">
+            <div class="container">
+                <div class="features-header">
+                    <h2 class="section-title">Stay Connected with Your Favorite Brands, Restaurants etc</h2>
+                    <p class="section-subtitle">Never miss important updates from the businesses you love
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>No Spam</h3>
+                        <p>Subscribe only to brands and businesses you want to hear from</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>Favorite Brands</h3>
+                        <p>Stay updated with exclusive offers, new products, and special promotions </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Smart Notifications</h3>
+                        <p>Receive personalized alerts for deals, events, and updates that matter most to you</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Personalized Experience</h3>
+                        <p>Get content tailored to your preferences and never miss what's important to you</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Features Section -->
+        <section class="main-features-section">
+            <div class="container">
+                <div class="features-header">
+                    <h2 class="section-title">Main Features</h2>
+                    <p class="section-subtitle">Discover what makes Markites the best choice for your digital
+                        communication needs</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Lightning Fast</h3>
+                        <p>Read and manage kites 10x faster with intuitive swipe gestures and smart shortcuts</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <h3>Quick Delete</h3>
+                        <p>Delete kites instantly with simple swipe gestures to keep your Kitebox clean and organized</p>
+                    </div>
+
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Supabase CDN -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Odometer counter state
+        let currentCount = 0;
+        let isInitialized = false;
+
+        // Format number to 6 digits with leading zeros
+        function formatToSixDigits(num) {
+            return String(num).padStart(6, '0');
+        }
+
+        // Update odometer display without animation
+        function updateOdometerDisplay(count, animate = false) {
+            const digits = formatToSixDigits(count).split('');
+            const digitElements = document.querySelectorAll('.odometer-digit');
+
+            digitElements.forEach((digitEl, index) => {
+                const newDigit = digits[index];
+                const currentDigit = digitEl.getAttribute('data-digit');
+                const flap = digitEl.querySelector('.digit-flap');
+
+                if (flap) {
+                    if (animate && newDigit !== currentDigit) {
+                        // Add rolling animation class
+                        if (index === 5) {
+                            digitEl.classList.add('rolling-last');
+                        } else {
+                            digitEl.classList.add('rolling');
+                        }
+
+                        // Update digit after animation starts
+                        setTimeout(() => {
+                            flap.textContent = newDigit;
+                            digitEl.setAttribute('data-digit', newDigit);
+                        }, 150);
+
+                        // Remove animation class after animation completes
+                        setTimeout(() => {
+                            digitEl.classList.remove('rolling', 'rolling-last');
+                        }, 600);
+                    } else {
+                        // Update without animation
+                        flap.textContent = newDigit;
+                        digitEl.setAttribute('data-digit', newDigit);
+                    }
+                }
+            });
+        }
+
+        // Fetch current count from Supabase
+        async function fetchCount() {
+            try {
+                if (typeof window.supabaseClient === 'undefined') {
+                    console.error('Supabase client not loaded');
+                    return 0;
+                }
+
+                const { count, error } = await window.supabaseClient
+                    .from('waiting_list')
+                    .select('*', { count: 'exact', head: true });
+
+                if (error) {
+                    console.error('Error fetching waiting list count:', error);
+                    if (error.code === 'PGRST116' || error.message.includes('policy')) {
+                        console.warn('RLS policy may need to allow public read access for counting');
+                    }
+                    return currentCount;
+                }
+
+                return count !== null && count !== undefined ? count : 0;
+            } catch (error) {
+                console.error('Unexpected error fetching count:', error);
+                return currentCount;
+            }
+        }
+
+        // Initialize counter on page load (no animation)
+        document.addEventListener('DOMContentLoaded', async function () {
+            const count = await fetchCount();
+            currentCount = count;
+            updateOdometerDisplay(count, false);
+            isInitialized = true;
+
+            // Set up real-time subscription for new signups
+            if (typeof window.supabaseClient !== 'undefined') {
+                // Subscribe to INSERT events on waiting_list table
+                const channel = window.supabaseClient
+                    .channel('waiting-list-changes')
+                    .on('postgres_changes',
+                        {
+                            event: 'INSERT',
+                            schema: 'public',
+                            table: 'waiting_list'
+                        },
+                        async (payload) => {
+                            console.log('New signup detected!', payload);
+                            // Fetch updated count
+                            const newCount = await fetchCount();
+                            if (newCount > currentCount) {
+                                // Animate only if count increased
+                                updateOdometerDisplay(newCount, true);
+                                currentCount = newCount;
+                            }
+                        }
+                    )
+                    .subscribe();
+
+                // Also poll periodically as backup (every 10 seconds)
+                setInterval(async () => {
+                    const newCount = await fetchCount();
+                    if (newCount > currentCount) {
+                        updateOdometerDisplay(newCount, true);
+                        currentCount = newCount;
+                    }
+                }, 10000);
+            }
+        });
+    </script>
+    <style>
+        @media (max-width: 768px) {
+            .discover-content {
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+            }
+
+            .discover-image {
+                order: 1 !important;
+            }
+
+            .discover-text {
+                order: 2 !important;
+            }
+
+            .discover-image img {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+
+            .discover-section h2 {
+                font-size: 1.8rem !important;
+                text-align: center;
+            }
+        }
+    </style>
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <strong>Markites</strong> — Terms &amp; Conditions: By using this site you agree to Markites' terms and
+                conditions. For full terms visit /terms.html (or link to your hosted terms).</p>
+        </div>
+    </footer>
+
+    <script>
+posthog.capture('$pageview', {
+    $page_name: 'Home',
+    $pathname: window.location.pathname
+});
+</script>
+</body>
+
+</html>

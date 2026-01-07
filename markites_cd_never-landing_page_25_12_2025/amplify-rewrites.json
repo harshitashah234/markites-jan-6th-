@@ -1,0 +1,30 @@
+[
+  {
+    "source": "/api/businesses",
+    "target": "YOUR_LAMBDA_FUNCTION_URL_FOR_BUSINESSES",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/api/business/<kiteId>",
+    "target": "YOUR_LAMBDA_FUNCTION_URL_FOR_BUSINESS_KITEID",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/business-profile/<*>",
+    "target": "/business-profile.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/<*>",
+    "target": "/index.html",
+    "status": "404-200",
+    "condition": null
+  }
+]
+
+
+
+
